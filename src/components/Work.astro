@@ -1,0 +1,73 @@
+---
+import type { Dictionary, Project } from "../lib/content";
+import Icon from "./Icon.astro";
+
+interface Props {
+  dict: Dictionary;
+}
+
+const { dict } = Astro.props;
+const featured = dict.work.projects.filter((p) => p.featured);
+const rest = dict.work.projects.filter((p) => !p.featured);
+const host = (p: Project) => (p.link ? new URL(p.link).host.replace(/^www\./, "") : "");
+---
+
+<section class="section" id="work">
+  <div class="container">
+    <header class="section__head">
+      <p class="kicker reveal">{dict.work.kicker}</p>
+      <h2 class="section__title reveal" data-split>{dict.work.title}</h2>
+      <p class="section__intro reveal">{dict.work.intro}</p>
+    </header>
+
+    <div class="featured">
+      {
+        featured.map((p, i) => (
+          <article class={`card card--feature accent-${p.accent} reveal`} data-tilt>
+            <div class="card__glow" />
+            <div class="card__index mono">{String(i + 1).padStart(2, "0")}</div>
+            <div class="card__orb" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </div>
+            <p class="card__kind mono">{p.kind}</p>
+            <h3 class="card__title">{p.title}</h3>
+            <p class="card__desc">{p.description}</p>
+            <ul class="tags">
+              {p.stack.map((s) => <li>{s}</li>)}
+            </ul>
+            {p.link && (
+              <a class="card__link" href={p.link} target="_blank" rel="noopener">
+                {dict.work.visit} {host(p)}
+                <Icon name="arrow" size={16} />
+              </a>
+            )}
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="grid">
+      {
+        rest.map((p) => (
+          <article class={`card card--small accent-${p.accent} reveal`} data-tilt>
+            <div class="card__glow" />
+            <p class="card__kind mono">{p.kind}</p>
+            <h3 class="card__title">{p.title}</h3>
+            <p class="card__desc">{p.description}</p>
+            <ul class="tags">
+              {p.stack.map((s) => <li>{s}</li>)}
+            </ul>
+            {p.link && (
+              <a class="card__link" href={p.link} target="_blank" rel="noopener">
+                {host(p)}
+                <Icon name="arrow" size={16} />
+              </a>
+            )}
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

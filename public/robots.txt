@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aymen.wander-dz.com/sitemap-index.xml

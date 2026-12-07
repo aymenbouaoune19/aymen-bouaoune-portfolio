@@ -1,0 +1,49 @@
+---
+import type { Dictionary } from "../lib/content";
+import Icon from "./Icon.astro";
+import { site } from "../lib/site";
+
+interface Props {
+  dict: Dictionary;
+}
+
+const { dict } = Astro.props;
+---
+
+<section class="section contact" id="contact">
+  <div class="container">
+    <p class="kicker reveal">{dict.contact.kicker}</p>
+    <h2 class="contact__title reveal" data-split>{dict.contact.title}</h2>
+    <p class="section__intro reveal">{dict.contact.lead}</p>
+    <a class="contact__mail reveal" href={`mailto:${site.email}`} data-magnetic>{site.email}</a>
+    <div class="contact__grid">
+      <a class="contact__card reveal" href={`mailto:${site.email}`} data-tilt>
+        <Icon name="mail" size={22} />
+        <span class="mono">{dict.contact.email}</span>
+        <strong>{site.email}</strong>
+      </a>
+      <a class="contact__card reveal" href={site.whatsapp} target="_blank" rel="noopener" data-tilt>
+        <Icon name="whatsapp" size={22} />
+        <span class="mono">{dict.contact.whatsapp}</span>
+        <strong>{site.phoneDisplay}</strong>
+      </a>
+      <a class="contact__card reveal" href={site.social.linkedin} target="_blank" rel="me noopener" data-tilt>
+        <Icon name="linkedin" size={22} />
+        <span class="mono">LinkedIn</span>
+        <strong>aymen-bouaoune</strong>
+      </a>
+      <a class="contact__card reveal" href={site.social.github} target="_blank" rel="me noopener" data-tilt>
+        <Icon name="github" size={22} />
+        <span class="mono">GitHub</span>
+        <strong>aymenbouaoune19</strong>
+      </a>
+    </div>
+    <div class="contact__actions reveal">
+      <button class="btn btn--ghost" type="button" data-copy={site.email} data-copied={dict.contact.copied}>
+        <Icon name="copy" size={18} /><span>{dict.contact.copy}</span>
+      </button>
+      <a class="btn btn--primary" href={site.cv} download data-magnetic><Icon name="download" size={18} />{`${dict.nav.cv} (PDF)`}</a>
+    </div>
+    <p class="contact__loc reveal"><Icon name="pin" size={16} />{dict.contact.location}</p>
+  </div>
+</section>

@@ -1,0 +1,36 @@
+---
+import type { Dictionary } from "../lib/content";
+import { localePath, site, type Locale } from "../lib/site";
+
+interface Props {
+  dict: Dictionary;
+  locale: Locale;
+}
+
+const { dict, locale } = Astro.props;
+const other: Locale = locale === "en" ? "fr" : "en";
+const links = [
+  { href: "#about", label: dict.nav.about },
+  { href: "#work", label: dict.nav.work },
+  { href: "#experience", label: dict.nav.experience },
+  { href: "#skills", label: dict.nav.skills },
+  { href: "#contact", label: dict.nav.contact },
+];
+---
+
+<header class="nav" data-nav>
+  <a class="nav__brand" href={localePath(locale)} aria-label={site.name}>
+    <span class="nav__mark">AB</span>
+    <span class="nav__name">Aymen Bouaoune</span>
+  </a>
+  <nav aria-label="Primary">
+    <ul class="nav__links">
+      {links.map((l) => <li><a href={l.href} data-navlink>{l.label}</a></li>)}
+    </ul>
+  </nav>
+  <div class="nav__actions">
+    <a class="nav__lang" href={localePath(other)} hreflang={other} lang={other}>{other.toUpperCase()}</a>
+    <a class="btn btn--ghost btn--sm" href={site.cv} download data-magnetic>{dict.nav.cv}</a>
+  </div>
+</header>
+<div class="progress" data-progress></div>

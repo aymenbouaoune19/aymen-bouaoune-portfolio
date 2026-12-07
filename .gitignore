@@ -1,0 +1,10 @@
+node_modules
+dist
+.astro
+.vercel
+.env
+.env.*
+*.log
+/MON CV FINAL (2).pdf
+/548 Bouaoune GC USA (9).jpg
+.indexnow-key

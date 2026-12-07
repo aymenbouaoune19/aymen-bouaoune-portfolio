@@ -1,0 +1,46 @@
+---
+import type { Dictionary } from "../lib/content";
+import { site } from "../lib/site";
+
+interface Props {
+  dict: Dictionary;
+}
+
+const { dict } = Astro.props;
+---
+
+<section class="section" id="about">
+  <div class="container about">
+    <div class="about__photo reveal" data-tilt>
+      <div class="about__frame">
+        <picture>
+          <source srcset={site.photoWebp} type="image/webp" />
+          <img src={site.photo} alt={dict.about.photoAlt} width="600" height="600" loading="eager" fetchpriority="high" />
+        </picture>
+        <div class="about__glare"></div>
+      </div>
+      <div class="about__badge">
+        <strong>Wander Agency</strong>
+        <span>{dict.about.badge}</span>
+      </div>
+    </div>
+    <div class="about__text">
+      <p class="kicker reveal">{dict.about.kicker}</p>
+      <h2 class="section__title reveal" data-split>{dict.about.title}</h2>
+      {dict.about.paragraphs.map((p) => <p class="about__p reveal">{p}</p>)}
+      <dl class="stats">
+        {
+          dict.about.stats.map((s) => (
+            <div class="stat reveal">
+              <dt>{s.label}</dt>
+              <dd>
+                <span data-count={s.value}>{s.value}</span>
+                {s.suffix}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </div>
+</section>

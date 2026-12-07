@@ -1,0 +1,40 @@
+---
+import type { Dictionary } from "../lib/content";
+import Icon from "./Icon.astro";
+import { site } from "../lib/site";
+
+interface Props {
+  dict: Dictionary;
+}
+
+const { dict } = Astro.props;
+---
+
+<section class="hero" id="top">
+  <div class="hero__inner">
+    <p class="hero__eyebrow reveal">
+      <span class="dot"></span>{dict.hero.available}
+    </p>
+    <h1 class="hero__title">
+      <span class="hero__line"><span class="hero__word">Aymen</span></span>
+      <span class="hero__line"><span class="hero__word hero__word--outline">Bouaoune</span></span>
+    </h1>
+    <p class="hero__role reveal" aria-live="polite">
+      <span class="mono">&gt;</span>
+      <span data-roles={JSON.stringify(dict.hero.roles)}>{dict.hero.roles[0]}</span><span class="caret"></span>
+    </p>
+    <p class="hero__lead reveal">{dict.hero.lead}</p>
+    <div class="hero__cta reveal">
+      <a class="btn btn--primary" href="#work" data-magnetic>{dict.hero.ctaPrimary}<Icon name="arrow" size={18} /></a>
+      <a class="btn btn--ghost" href="#contact" data-magnetic>{dict.hero.ctaSecondary}</a>
+    </div>
+    <ul class="hero__social reveal">
+      <li><a href={site.social.github} target="_blank" rel="me noopener" aria-label="GitHub"><Icon name="github" /></a></li>
+      <li><a href={site.social.linkedin} target="_blank" rel="me noopener" aria-label="LinkedIn"><Icon name="linkedin" /></a></li>
+      <li><a href={site.social.facebook} target="_blank" rel="me noopener" aria-label="Facebook"><Icon name="facebook" /></a></li>
+      <li><a href={`mailto:${site.email}`} aria-label="Email"><Icon name="mail" /></a></li>
+      <li class="hero__place"><Icon name="pin" size={16} />{dict.hero.eyebrow}</li>
+    </ul>
+  </div>
+  <a class="hero__scroll" href="#about" aria-label={dict.hero.scroll}><span>{dict.hero.scroll}</span><i></i></a>
+</section>

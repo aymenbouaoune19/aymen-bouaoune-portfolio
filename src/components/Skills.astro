@@ -1,0 +1,38 @@
+---
+import type { Dictionary } from "../lib/content";
+
+interface Props {
+  dict: Dictionary;
+}
+
+const { dict } = Astro.props;
+const cloud = dict.skills.groups.flatMap((g, gi) => g.items.map((item) => ({ item, gi })));
+---
+
+<section class="section" id="skills">
+  <div class="container skills">
+    <div class="skills__text">
+      <p class="kicker reveal">{dict.skills.kicker}</p>
+      <h2 class="section__title reveal" data-split>{dict.skills.title}</h2>
+      <p class="section__intro reveal">{dict.skills.intro}</p>
+      <div class="skills__groups">
+        {
+          dict.skills.groups.map((g, gi) => (
+            <div class={`skillgroup g${gi} reveal`}>
+              <h3>{g.title}</h3>
+              <ul class="tags">
+                {g.items.map((s) => <li>{s}</li>)}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+    <div class="sphere reveal" aria-hidden="true">
+      <div class="sphere__stage" data-sphere>
+        {cloud.map((c) => <span class={`g${c.gi}`}>{c.item}</span>)}
+      </div>
+      <p class="sphere__hint mono">{dict.skills.cloudHint}</p>
+    </div>
+  </div>
+</section>

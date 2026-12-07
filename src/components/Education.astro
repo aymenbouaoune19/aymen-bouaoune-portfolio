@@ -1,0 +1,56 @@
+---
+import type { Dictionary } from "../lib/content";
+
+interface Props {
+  dict: Dictionary;
+}
+
+const { dict } = Astro.props;
+---
+
+<section class="section" id="education">
+  <div class="container edu">
+    <div>
+      <p class="kicker reveal">{dict.education.kicker}</p>
+      <h2 class="section__title reveal" data-split>{dict.education.title}</h2>
+      <ol class="timeline">
+        {
+          dict.education.items.map((e) => (
+            <li class="timeline__item reveal">
+              <span class="timeline__dot" />
+              <p class="mono timeline__period">{e.period}</p>
+              <h3>{e.degree}</h3>
+              <p class="timeline__school">{e.school}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+    <div class="edu__side">
+      <div class="panel reveal">
+        <h3 class="panel__title">{dict.education.languagesTitle}</h3>
+        <ul class="langs">
+          {
+            dict.education.languages.map((l) => (
+              <li>
+                <div class="langs__row">
+                  <span>{l.name}</span>
+                  <span class="mono">{l.level}</span>
+                </div>
+                <div class="bar">
+                  <i style={`--v:${l.value}%`} />
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="panel reveal">
+        <h3 class="panel__title">{dict.education.interestsTitle}</h3>
+        <ul class="tags tags--lg">
+          {dict.education.interests.map((i) => <li>{i}</li>)}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

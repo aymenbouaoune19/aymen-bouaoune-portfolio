@@ -1,0 +1,26 @@
+---
+import type { Dictionary } from "../lib/content";
+import { localePath, site, type Locale } from "../lib/site";
+
+interface Props {
+  dict: Dictionary;
+  locale: Locale;
+}
+
+const { dict, locale } = Astro.props;
+const other: Locale = locale === "en" ? "fr" : "en";
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <p>&copy; {year} {site.name}. {dict.footer.rights}</p>
+    <p class="footer__built">{dict.footer.built}</p>
+    <nav class="footer__links" aria-label="Footer">
+      <a href={site.agency.url} target="_blank" rel="noopener">{site.agency.name}</a>
+      <a href={site.social.github} target="_blank" rel="me noopener">GitHub</a>
+      <a href={site.social.linkedin} target="_blank" rel="me noopener">LinkedIn</a>
+      <a href={localePath(other)} hreflang={other}>{dict.footer.switchTo}</a>
+    </nav>
+  </div>
+</footer>

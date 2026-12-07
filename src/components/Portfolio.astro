@@ -1,0 +1,46 @@
+---
+import Base from "../layouts/Base.astro";
+import Nav from "./Nav.astro";
+import Hero from "./Hero.astro";
+import About from "./About.astro";
+import Work from "./Work.astro";
+import Experience from "./Experience.astro";
+import Skills from "./Skills.astro";
+import Education from "./Education.astro";
+import Contact from "./Contact.astro";
+import Footer from "./Footer.astro";
+import { getDictionary } from "../lib/content";
+import type { Locale } from "../lib/site";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+---
+
+<Base locale={locale}>
+  <canvas class="webgl" data-webgl aria-hidden="true"></canvas>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="cursor" data-cursor aria-hidden="true"></div>
+  <div class="loader" data-loader aria-hidden="true">
+    <span class="loader__mark">AB</span>
+    <span class="loader__bar"><i></i></span>
+  </div>
+  <Nav dict={dict} locale={locale} />
+  <main>
+    <Hero dict={dict} />
+    <About dict={dict} />
+    <Work dict={dict} />
+    <Experience dict={dict} />
+    <Skills dict={dict} />
+    <Education dict={dict} />
+    <Contact dict={dict} />
+  </main>
+  <Footer dict={dict} locale={locale} />
+  <script>
+    import { boot } from "../scripts/main";
+    boot();
+  </script>
+</Base>

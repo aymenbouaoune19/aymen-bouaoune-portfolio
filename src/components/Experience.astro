@@ -1,0 +1,44 @@
+---
+import type { Dictionary } from "../lib/content";
+
+interface Props {
+  dict: Dictionary;
+}
+
+const { dict } = Astro.props;
+const marquee = [...dict.experience.partners, ...dict.experience.partners];
+---
+
+<section class="section" id="experience">
+  <div class="container">
+    <header class="section__head">
+      <p class="kicker reveal">{dict.experience.kicker}</p>
+      <h2 class="section__title reveal" data-split>{dict.experience.title}</h2>
+    </header>
+    {
+      dict.experience.items.map((x) => (
+        <article class="xp reveal">
+          <div class="xp__side">
+            <p class="mono xp__period">{x.period}</p>
+            <h3 class="xp__role">{x.role}</h3>
+            <p class="xp__company">{x.company}</p>
+          </div>
+          <ol class="xp__points">
+            {x.points.map((pt, i) => (
+              <li class="reveal">
+                <span class="mono">{String(i + 1).padStart(2, "0")}</span>
+                <p>{pt}</p>
+              </li>
+            ))}
+          </ol>
+        </article>
+      ))
+    }
+  </div>
+  <div class="marquee" aria-label={dict.experience.partnersTitle}>
+    <p class="marquee__label mono">{dict.experience.partnersTitle}</p>
+    <div class="marquee__track">
+      {marquee.map((p, i) => <span aria-hidden={i >= dict.experience.partners.length ? "true" : undefined}>{p}</span>)}
+    </div>
+  </div>
+</section>
