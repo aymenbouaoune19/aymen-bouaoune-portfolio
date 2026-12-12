@@ -131,11 +131,12 @@ const en: Dictionary = {
         accent: "violet",
       },
       {
-        title: "Assistance & Towing App",
-        kind: "Mobile platform",
+        title: "Depanini",
+        kind: "Roadside assistance platform",
         description:
-          "Client and provider apps for roadside assistance with secure authentication, real-time push notifications and a progressive migration to Flutter with Clean Architecture and Riverpod.",
-        stack: ["Flutter", "Riverpod", "NestJS", "Supabase", "FCM"],
+          "Roadside assistance across Algeria: towing, battery, tyre and fuel. Drivers request help in one tap, receive offers from verified providers nearby and track their arrival live. Client and provider apps with secure authentication and real-time notifications.",
+        stack: ["Flutter", "Riverpod", "NestJS", "Supabase", "Cloudflare"],
+        link: "https://depanini.com",
         featured: true,
         accent: "amber",
       },
@@ -337,11 +338,12 @@ const fr: Dictionary = {
         accent: "violet",
       },
       {
-        title: "Application d'assistance et de dépannage",
-        kind: "Plateforme mobile",
+        title: "Depanini",
+        kind: "Plateforme d'assistance routière",
         description:
-          "Interfaces client et prestataire, authentification sécurisée, notifications en temps réel et migration progressive vers Flutter (Clean Architecture, Riverpod).",
-        stack: ["Flutter", "Riverpod", "NestJS", "Supabase", "FCM"],
+          "Assistance routière partout en Algérie : remorquage, batterie, roue et essence. Le conducteur demande de l'aide en un geste, reçoit les offres de dépanneurs vérifiés autour de lui et suit leur arrivée en direct. Applications client et prestataire, authentification sécurisée, notifications en temps réel.",
+        stack: ["Flutter", "Riverpod", "NestJS", "Supabase", "Cloudflare"],
+        link: "https://depanini.com",
         featured: true,
         accent: "amber",
       },
